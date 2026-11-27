@@ -32,6 +32,7 @@ export default defineConfig({
         'src/main.tsx', // bootstrap only: mounts <App /> into index.html
         'src/types/**', // type definitions only, no runtime code
         'src/vite-env.d.ts',
+        'src/test/**', // shared test helpers, not app code
       ],
       // `npm run test:coverage` fails if any indicator drops below 80%
       thresholds: {
