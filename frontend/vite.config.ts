@@ -3,9 +3,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite'
+import istanbul from 'vite-plugin-istanbul';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // E2E coverage: instruments the code only when VITE_COVERAGE=true (set by the Playwright server)
+    istanbul({ include: 'src/*', requireEnv: true }),
+  ],
   server: {
     port: 3000,
     proxy: {
@@ -16,6 +22,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Unit and integration tests only: e2e/ is run by Playwright
+    include: ['src/**/*.test.{ts,tsx}'],
     // Simulated browser (DOM, localStorage...) so React components can render in Node
     environment: 'jsdom',
     // Lets React Testing Library register its automatic cleanup: each test starts from an empty DOM

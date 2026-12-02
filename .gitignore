@@ -31,6 +31,9 @@ Thumbs.db
 # Testing
 coverage/
 *.lcov
+coverage-e2e/
+.nyc_output/
+test-results/
 
 # Logs
 logs/
