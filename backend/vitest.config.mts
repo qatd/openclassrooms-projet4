@@ -11,6 +11,8 @@ export default defineConfig({
     },
     // Runs once before all the test files: creates the tables in the test DB
     globalSetup: ['src/test/global-setup.ts'],
+    // One file at a time: the integration tests share the same test DB and empty it before each test
+    fileParallelism: false,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
