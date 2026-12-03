@@ -102,7 +102,7 @@ From the project root:
 docker-compose up -d
 ```
 
-This will start a PostgreSQL container on port 5432.
+This will start a PostgreSQL container on port 5432, and the test database on port 5433 (see [Testing](#testing)).
 
 ### 6. Run Database Migrations
 
@@ -234,6 +234,8 @@ npm run prisma:generate  # Generate Prisma client
 npm run prisma:migrate   # Run database migrations
 npm run prisma:seed      # Seed the database
 npm run prisma:studio    # Open Prisma Studio
+npm test                 # Run the unit and integration tests
+npm run test:coverage    # Run the tests with the coverage report
 ```
 
 ### Frontend
@@ -242,6 +244,10 @@ npm run prisma:studio    # Open Prisma Studio
 npm run dev          # Start Vite development server
 npm run build        # Build for production
 npm run preview      # Preview production build
+npm test             # Run the unit and integration tests
+npm run test:coverage      # Run the tests with the coverage report
+npm run test:e2e           # Run the end-to-end tests
+npm run test:e2e:coverage  # Run the end-to-end tests with the coverage report
 ```
 
 ## Project Structure
@@ -279,12 +285,69 @@ p4-dfsjs-starter/
 
 ## Testing
 
-The project supports comprehensive testing with the following frameworks:
-- **Unit tests**: For testing individual components and utilities
-- **Integration tests**: For testing API endpoints
-- **End-to-end tests**: For testing critical user flows
+| Tests | Tools | Location |
+|---|---|---|
+| Frontend unit + integration | Vitest + React Testing Library | `frontend/src/**/*.test.ts(x)` |
+| Frontend end-to-end | Playwright (API mocked with `page.route()`) | `frontend/e2e/` |
+| Backend unit (services) + integration (controllers) | Vitest + native `fetch` | `backend/src/**/*.test.ts` |
 
-Run tests with the appropriate npm scripts in each directory.
+### Frontend unit and integration tests
+
+```bash
+cd frontend
+npm test                 # run the tests
+npm run test:coverage    # run the tests and generate the coverage report
+```
+
+Coverage report: `frontend/coverage/index.html`
+
+### Frontend end-to-end tests
+
+The first time, install the browser used by Playwright:
+
+```bash
+cd frontend
+npx playwright install chromium
+```
+
+Then:
+
+```bash
+npm run test:e2e             # run the tests
+npm run test:e2e:coverage    # run the tests and generate the coverage report
+```
+
+Playwright starts its own dev server on port 3001. The API is mocked, so the backend doesn't need to run.
+
+Coverage report: `frontend/coverage-e2e/index.html`
+
+### Backend unit and integration tests
+
+The integration tests use a dedicated PostgreSQL database (`postgres-test` service, port 5433, data kept in memory only). Start it first, from the project root:
+
+```bash
+docker compose up -d postgres-test
+```
+
+Then:
+
+```bash
+cd backend
+npm test                 # run the tests (the test database tables are created automatically)
+npm run test:coverage    # run the tests and generate the coverage report
+```
+
+Coverage report: `backend/coverage/index.html` (Zod schemas / DTOs in `src/dto/` are excluded)
+
+### Coverage results
+
+Each coverage command fails if one indicator drops below 80%.
+
+| Tests | Statements | Branches | Functions | Lines |
+|---|---|---|---|---|
+| Frontend unit + integration | 85.1% | 80.3% | 90.4% | 87.6% |
+| Frontend end-to-end | 86.9% | 84.3% | 89.7% | 87.0% |
+| Backend unit + integration | 94.3% | 88.6% | 94.9% | 94.2% |
 
 ## Troubleshooting
 
