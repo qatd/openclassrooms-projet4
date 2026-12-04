@@ -28,10 +28,8 @@ build/
 .DS_Store
 Thumbs.db
 
-# Testing
-coverage/
+# Testing (coverage/ and coverage-e2e/ reports are committed: project deliverable)
 *.lcov
-coverage-e2e/
 .nyc_output/
 test-results/
 
