@@ -347,7 +347,7 @@ Each coverage command fails if one indicator drops below 80%.
 |---|---|---|---|---|
 | Frontend unit + integration | 85.1% | 80.3% | 90.4% | 87.6% |
 | Frontend end-to-end | 86.9% | 84.3% | 89.7% | 87.0% |
-| Backend unit + integration | 94.3% | 88.6% | 94.9% | 94.2% |
+| Backend unit + integration | 94.6% | 87.5% | 94.9% | 94.5% |
 
 ## Troubleshooting
 

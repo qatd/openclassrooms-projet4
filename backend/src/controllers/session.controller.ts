@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
-import { HttpError } from '../errors/http-error';
+import { CreateSessionSchema, UpdateSessionSchema } from '../dto/session.dto';
 import { SessionService } from '../services/session.service';
 import { parseId } from '../utils/parse-id';
 
@@ -22,36 +22,19 @@ export class SessionController {
   }
 
   async create(req: AuthRequest, res: Response) {
-    const { name, date, description, teacherId } = req.body;
+    // Validates the body (400 if invalid) and returns it typed
+    const data = CreateSessionSchema.parse(req.body);
 
-    if (!name) {
-      throw new HttpError(400, 'Name is required');
-    }
-    if (!date) {
-      throw new HttpError(400, 'Date is required');
-    }
-    if (!description) {
-      throw new HttpError(400, 'Description is required');
-    }
-    if (!teacherId) {
-      throw new HttpError(400, 'Teacher ID is required');
-    }
-
-    const session = await sessionService.create(req.userId, { name, date, description, teacherId });
+    const session = await sessionService.create(req.userId, data);
 
     return res.status(201).json(session);
   }
 
   async update(req: AuthRequest, res: Response) {
     const { id } = req.params as { id: string };
-    const { name, date, description, teacherId } = req.body;
+    const data = UpdateSessionSchema.parse(req.body);
 
-    const session = await sessionService.update(req.userId, parseId(id, 'Session'), {
-      name,
-      date,
-      description,
-      teacherId,
-    });
+    const session = await sessionService.update(req.userId, parseId(id, 'Session'), data);
 
     return res.status(200).json(session);
   }
