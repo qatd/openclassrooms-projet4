@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { ZodError } from 'zod';
 import { HttpError } from '../errors/http-error';
 
 // Centralized error handling: every error thrown in a route ends up here.
@@ -7,6 +8,12 @@ export const errorMiddleware = (err: Error, req: Request, res: Response, _next: 
   // Expected error thrown on purpose (400, 401, 403, 404...)
   if (err instanceof HttpError) {
     res.status(err.statusCode).json({ message: err.message });
+    return;
+  }
+
+  // Invalid request body, rejected by a Zod schema (dto/): sends the first problem found
+  if (err instanceof ZodError) {
+    res.status(400).json({ message: err.issues[0].message });
     return;
   }
 
