@@ -59,7 +59,8 @@ A full-stack web application for managing yoga studio operations, including sess
 ### 1. Clone the repository
 
 ```bash
-cd p4-dfsjs-starter
+git clone https://github.com/qatd/openclassrooms-projet4.git
+cd openclassrooms-projet4
 ```
 
 ### 2. Install Backend Dependencies
@@ -253,15 +254,21 @@ npm run test:e2e:coverage  # Run the end-to-end tests with the coverage report
 ## Project Structure
 
 ```
-p4-dfsjs-starter/
+openclassrooms-projet4/
 ├── backend/
 │   ├── src/
 │   │   ├── controllers/      # Request handlers
-│   │   ├── middleware/       # Auth middleware
+│   │   ├── services/         # Business logic
+│   │   ├── repositories/     # Database access (Prisma)
+│   │   ├── middleware/       # Auth, async handler and error middleware
+│   │   ├── errors/           # HttpError class
 │   │   ├── dto/              # Zod validation schemas
-│   │   ├── utils/            # JWT utilities
+│   │   ├── lib/              # Shared Prisma client
+│   │   ├── utils/            # JWT and id utilities
 │   │   ├── routes/           # API routes
-│   │   └── app.ts            # Express app setup
+│   │   ├── test/             # Test setup and helpers
+│   │   ├── app.ts            # Express app setup
+│   │   └── server.ts         # Server start
 │   ├── prisma/
 │   │   ├── schema.prisma     # Database schema
 │   │   └── seed.ts           # Database seeding
@@ -274,8 +281,10 @@ p4-dfsjs-starter/
 │   │   ├── components/       # Reusable components
 │   │   ├── services/         # API services
 │   │   ├── types/            # TypeScript types
+│   │   ├── test/             # Test helpers
 │   │   ├── App.tsx
 │   │   └── main.tsx
+│   ├── e2e/                  # Playwright end-to-end tests
 │   ├── package.json
 │   ├── vite.config.ts
 │   └── tailwind.config.js
